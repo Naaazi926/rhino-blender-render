@@ -1,5 +1,5 @@
 ---
-name: rhino-blender-render
+name: Na渲染
 description: "Rhino 分区配色 + Blender Cycles 产品渲染流水线：给 Rhino 模型按渲染分区整理图层并用同一套色板配色（保留原始隐藏对象）→ 导出 GLB → 在 Blender 里按分区重建 PBR 材质、搭建暖光桌面场景、布光设相机 → 先低采样预览再多角度出终图，并自动生成分区配色图例与说明文档。当用户提到 Rhino 分区配色、渲染分层/分区、Blender 产品渲染、效果图、多角度出图、配色图例，或想复用已跑通的香薰机渲染流水线时使用。"
 ---
 

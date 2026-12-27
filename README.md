@@ -1,4 +1,6 @@
-# rhino-blender-render
+# Na渲染
+
+> 技能 ID：`rhino-blender-render`
 
 Rhino 分区配色 → Blender Cycles 产品渲染流水线，打包成一个可复用的 [OpenCode](https://opencode.ai) 技能（skill）。
 
@@ -27,7 +29,7 @@ zones.json + report.json ── make_legend_data.py + make_legend.ps1 ──► 
 
 ```
 rhino-blender-render/
-├── SKILL.md                      # 技能入口（OpenCode 读取的 frontmatter + 工作流）
+├── SKILL.md                      # 技能入口「Na渲染」（OpenCode 读取的 frontmatter + 工作流）
 ├── README.md
 ├── LICENSE
 ├── .gitignore
