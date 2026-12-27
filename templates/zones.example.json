@@ -1,0 +1,116 @@
+{
+  "work_dir": "C:/rbr_work/demo",
+  "source_3dm": "C:/rbr_work/demo/source_copy.3dm",
+  "out_3dm_name": "zones_out.3dm",
+  "export_glb": true,
+  "glb_name": "model.glb",
+  "strict": true,
+  "current_layer": "R01",
+
+  "_comment": "Stage 1 config. Every VISIBLE object of source_3dm must match exactly one zone layer (strict=true). Hidden objects of the source are moved to hidden_reference automatically. See references/config-schema.md.",
+
+  "hidden_reference": {
+    "key": "99",
+    "name": "99 原始隐藏参考（不渲染）",
+    "hex": "#8C8C8C",
+    "visible": false,
+    "locked": true,
+    "note": "原始隐藏对象统一移入本层：图层隐藏 + 锁定，不参与渲染"
+  },
+
+  "layers": [
+    {
+      "key": "P1",
+      "name": "01 外壳",
+      "parent": null,
+      "hex": "#D8C7AE",
+      "legend_group": "外壳组",
+      "note": "父图层 · 仅用于图层树分组，本身不放对象"
+    },
+    {
+      "key": "R01",
+      "name": "R01 主壳体｜磨砂暖白",
+      "parent": "P1",
+      "hex": "#F3E9D7",
+      "legend_name": "主壳体｜磨砂暖白",
+      "expect": 3,
+      "note": "象牙白磨砂半透塑料；透射 + 次表面散射",
+      "match": { "layer_indices": [7] },
+      "material": {
+        "name": "M-R01 Body",
+        "diffuse": "#F3E9D7",
+        "metallic": 0.0,
+        "roughness": 0.42,
+        "specular": 0.5,
+        "opacity": 1.0
+      }
+    },
+    {
+      "key": "R02",
+      "name": "R02 顶盖｜缎面香槟金",
+      "parent": "P1",
+      "hex": "#B6A58D",
+      "legend_name": "顶盖｜缎面香槟金",
+      "expect": 1,
+      "note": "香槟金金属（金属度 0.9 / 粗糙度 0.35）",
+      "match": { "name_contains": ["TopCap", "顶盖"] },
+      "material": { "diffuse": "#B6A58D", "metallic": 0.9, "roughness": 0.35 }
+    },
+    {
+      "key": "P2",
+      "name": "02 功能区",
+      "parent": null,
+      "hex": "#EDE5D6",
+      "legend_group": "功能区",
+      "note": "父图层 · 下辖按键与指示灯"
+    },
+    {
+      "key": "R03",
+      "name": "R03 按键｜珍珠白",
+      "parent": "P2",
+      "hex": "#EEE5D6",
+      "legend_name": "按键面盖｜珍珠白",
+      "note": "清漆高光 + 微次表面散射",
+      "match": { "layer_names_contains": ["button"] },
+      "material": { "diffuse": "#EEE5D6", "roughness": 0.28 }
+    },
+    {
+      "key": "R04",
+      "name": "R04 指示灯｜暖琥珀",
+      "parent": "P2",
+      "hex": "#FFD76A",
+      "legend_name": "指示灯｜暖琥珀自发光",
+      "note": "暖琥珀自发光，渲染中略微提亮",
+      "match": { "name_regex": ["^LED", "Icon.*LED"] },
+      "material": { "diffuse": "#FFD76A", "roughness": 0.25, "emission": [1.0, 0.72, 0.30] }
+    },
+    {
+      "key": "R05",
+      "name": "R05 底座｜哑光暖灰",
+      "parent": null,
+      "hex": "#ADA295",
+      "legend_name": "底座｜哑光暖灰",
+      "note": "哑光壳体（粗糙度 0.6）",
+      "match": { "ids": ["00000000-0000-0000-0000-000000000000"], "name_contains": ["base"] },
+      "material": { "diffuse": "#ADA295", "roughness": 0.6 }
+    },
+    {
+      "key": "S01",
+      "name": "S01 内部机体｜深灰金属",
+      "parent": "P3",
+      "hex": "#545B63",
+      "legend_name": "内部机体与导光腔",
+      "note": "从缝隙可见；Blender 中叠加暖色微自发光模拟腔内灯光",
+      "match": { "layer_indices": [21, 22] },
+      "material": { "diffuse": "#545B63", "metallic": 0.6, "roughness": 0.4 }
+    },
+    {
+      "key": "P3",
+      "name": "90 内部结构（不参与主渲染）",
+      "parent": null,
+      "hex": "#5F6670",
+      "legend_group": "内部结构",
+      "note": "父图层 · 下辖内部结构分区"
+    }
+  ]
+}

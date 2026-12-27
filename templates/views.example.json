@@ -1,0 +1,45 @@
+{
+  "work_dir": "C:/rbr_work/demo",
+  "source_3dm": "C:/rbr_work/demo/source_copy.3dm",
+  "out_3dm_name": "views_out.3dm",
+  "final_3dm": "C:/deliver/模型_渲染分区配色.3dm",
+  "zones_config": "zones.json",
+  "save_view": true,
+  "verify": true,
+
+  "_comment": "Stage 1b config: preview PNGs (ViewCapture) + optional saved hero viewport. Cameras are Rhino world coordinates of THIS model.",
+
+  "previews": [
+    {
+      "name": "preview_01_overall",
+      "out": "C:/deliver/预览_01_整体_着色模式.png",
+      "display_mode": "Shaded",
+      "camera": [71.7, -75.2, 71.4],
+      "target": [16.5, -8.5, -4.5],
+      "lens": 45,
+      "width": 1600,
+      "height": 800,
+      "settle": 0.8
+    },
+    {
+      "name": "preview_02_detail",
+      "out": "C:/deliver/预览_02_局部_着色模式.png",
+      "display_mode": "Shaded",
+      "camera": [60.0, -92.0, 20.0],
+      "target": [18.0, -14.0, 0.0],
+      "lens": 70,
+      "width": 1600,
+      "height": 800
+    }
+  ],
+
+  "hero": {
+    "display_mode": "Shaded",
+    "camera": [71.7, -75.2, 71.4],
+    "target": [16.5, -8.5, -4.5],
+    "lens": 45,
+    "grid": false,
+    "axes": false,
+    "current_layer_key": "R01"
+  }
+}

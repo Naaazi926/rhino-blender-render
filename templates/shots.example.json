@@ -1,0 +1,35 @@
+{
+  "output_dir": "C:/deliver/renders",
+  "preview_dir": "C:/rbr_work/demo/preview",
+  "archive_dir": "C:/deliver/renders/archive",
+  "report": "C:/rbr_work/demo/shots_report.json",
+  "default_target": [0.0, 0.0, 0.048],
+
+  "_comment": "Stage 3 config. Angles: az = degrees from +X toward -Y, el = elevation above horizon, dist in metres. Rule of thumb: every shot should differ from the others by >= 40 deg azimuth or >= 30 deg elevation AND show a different feature.",
+
+  "preview": { "res": 512, "samples": 24, "threshold": 0.04 },
+  "final": { "res": 1536, "samples": 192, "threshold": 0.012 },
+
+  "shots": [
+    {
+      "file": "01_hero.png",
+      "use_hero": true
+    },
+    {
+      "file": "02_front_low.png",
+      "az": 18, "el": 3, "dist": 0.41, "lens": 55,
+      "target": [0.0, 0.0, 0.050]
+    },
+    {
+      "file": "03_top_down.png",
+      "az": 28, "el": 66, "dist": 0.50, "lens": 56,
+      "hide_env": ["wall_window", "curtains"]
+    },
+    {
+      "file": "04_side_rear.png",
+      "az": 160, "el": 11, "dist": 0.43, "lens": 58,
+      "hide_env": ["wall_window", "curtains", "props", "mist"],
+      "backdrop": { "radius": 2.4, "zcenter": 1.05, "target": [0.0, 0.0, 0.048] }
+    }
+  ]
+}

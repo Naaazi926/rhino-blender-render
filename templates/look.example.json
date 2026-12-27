@@ -1,0 +1,99 @@
+{
+  "work_dir": "C:/rbr_work/demo",
+  "glb": "model.glb",
+  "blend": "scene.blend",
+  "output_png": "render_hero.png",
+
+  "_comment": "Stage 2 config. Materials are keyed by zone code without the M- prefix. All coordinates are Blender scene units (metres) AFTER product placement.",
+
+  "product": {
+    "fit_height": 0.105,
+    "center_xy": [0.0, 0.0],
+    "bottom_z": 0.0,
+    "rot_z_deg": 0.0
+  },
+
+  "nudges": [
+    { "material": "M-R03", "translate": [0.0, 0.0, 0.0012] },
+    { "material": "M-R04", "translate": [0.001, 0.0, 0.0], "min_polys": 8, "max_world_z": 0.03 }
+  ],
+
+  "materials": {
+    "R01": {
+      "base": "#F3E9D7",
+      "roughness": 0.42,
+      "ior": 1.46,
+      "transmission": 0.55,
+      "sss": 0.25,
+      "sss_radius": [1.0, 0.62, 0.36],
+      "sss_scale": 0.012,
+      "coat": 0.15,
+      "coat_rough": 0.18,
+      "bump": { "scale": 52.0, "strength": 0.10, "distance": 0.0004, "rough_var": 0.06 },
+      "glow": { "z0": 0.028, "z1": 0.088, "color": [1.0, 0.34, 0.055], "strength": 2.2, "power": 1.5 }
+    },
+    "R02": { "base": "#B6A58D", "metallic": 0.90, "roughness": 0.35, "anisotropic": 0.5, "coat": 0.1 },
+    "R03": { "base": "#EEE5D6", "roughness": 0.28, "coat": 0.55, "coat_rough": 0.06, "sss": 0.08, "sss_scale": 0.004 },
+    "R04": { "base": "#FFD76A", "roughness": 0.25, "emission": "#FFB44D", "emission_strength": 5.0 },
+    "R05": { "base": "#ADA295", "roughness": 0.62, "bump": { "scale": 80.0, "strength": 0.08, "distance": 0.0002, "rough_var": 0.04 } },
+    "S01": { "base": "#545B63", "metallic": 0.6, "roughness": 0.4 }
+  },
+
+  "studio": {
+    "enabled": true,
+    "table": true,
+    "table_tint": 1.0,
+    "table_rough": 0.40,
+    "table_size": 7.0,
+    "table_z": -0.0006,
+    "table_rot_deg": 64.0,
+    "wall_window": true,
+    "window_strength": 2.2,
+    "curtains": true,
+    "curtain_strips": 5,
+    "props": true,
+    "mist": { "outlet": [0.0, 0.0, 0.0915] }
+  },
+
+  "lights": {
+    "inner": { "radius": 0.072, "z": 0.050, "power": 0.16, "center_power": 0.22, "color": [1.0, 0.46, 0.16] },
+    "led": [0.0, 0.0, 0.0174],
+    "led_power": 0.022,
+    "led_color": [1.0, 0.46, 0.10],
+    "led_radius": 0.004
+  },
+
+  "camera": {
+    "target": [0.0, 0.0, 0.052],
+    "az": 14.0,
+    "el": 17.0,
+    "dist": 0.455,
+    "lens": 55.0,
+    "sensor_width": 36.0,
+    "dof": true,
+    "fstop": 13.0
+  },
+
+  "world": { "color": [0.78, 0.68, 0.56], "strength": 0.22 },
+
+  "render": {
+    "engine": "CYCLES",
+    "device": "GPU",
+    "compute": "OPTIX",
+    "samples": 192,
+    "adaptive_threshold": 0.012,
+    "denoise": true,
+    "denoiser": "OPTIX",
+    "max_bounces": 10,
+    "diffuse_bounces": 4,
+    "glossy_bounces": 5,
+    "transmission_bounces": 8,
+    "transparent_max_bounces": 12,
+    "caustics_refractive": false,
+    "resolution": [1536, 1536],
+    "view_transform": "AgX",
+    "look": "AgX - Punchy",
+    "exposure": -0.12,
+    "gamma": 1.0
+  }
+}

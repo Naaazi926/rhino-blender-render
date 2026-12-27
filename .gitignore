@@ -1,0 +1,35 @@
+# --- proprietary / binary assets: never commit CAD, renders or working scenes ---
+*.3dm
+*.3dmbak
+*.rhl
+*.3dmb
+*.glb
+*.gltf
+*.blend
+*.blend1
+*.blend2
+*.blend3
+*.exr
+*.hdr
+*.psd
+
+# work dirs and outputs
+work/
+out/
+preview/
+rbr_work/
+deliver/
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
